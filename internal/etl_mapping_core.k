@@ -1,4 +1,4 @@
-namespace core;
+namespace etl_mapping_core;
 
 import std;
 
