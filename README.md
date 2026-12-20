@@ -1,6 +1,6 @@
 # k-etl-mapping
 
-K0752 · 字段转换规则 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0752 · 字段转换规则 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 字段线性映射转换器，对批量字段值执行 scale*x+offset 并校验结果位于 [min_out, max_out]，越界整批失败不改输出。
 
@@ -11,7 +11,7 @@ K0752 · 字段转换规则 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import etl_mapping;`：
 
 ```sh
-k add kense-labs/k-etl-mapping --version "^0.1.0"
+k add kense-labs/k-etl-mapping --version "^0.1.1"
 k lock
 k audit
 ```
