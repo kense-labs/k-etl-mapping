@@ -1,0 +1,8 @@
+{
+  "scope": "字段线性映射转换器，对批量字段值执行 scale*x+offset 并校验结果位于 [min_out, max_out]，越界整批失败不改输出。",
+  "domain": "缩放因子 1..2、输出上限 5..12 与输入序列共 36 组字段转换。",
+  "mutant": [
+    "        if y < min_out || y > max_out {",
+    "        if y < min_out || y >= max_out {"
+  ]
+}
