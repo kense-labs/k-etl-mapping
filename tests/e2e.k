@@ -11,5 +11,8 @@ fn main() {
     let bad = etl_mapping::map_fields(src[..], 2, 2, 1, 0, 8, dst2[..]);
     assert(!bad.ok && bad.rc == 2 && dst2[0] == 7);
     assert(etl_mapping::mapping_diagnostic(bad.rc) == "mapped field value outside target bounds");
+    // edge coverage
+    let inv = etl_mapping::map_fields(src[..], 0, 2, 1, 0, 9, dst[..]);
+    assert(!inv.ok && inv.rc == 1 && etl_mapping::mapping_diagnostic(inv.rc) == "invalid row count or output range");
     print("E2E OK");
 }
