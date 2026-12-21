@@ -10,13 +10,13 @@ struct MapReport {
     out_sum: i64  = 0,
 }
 
-fn mapping_diagnostic(rc: i64) -> const u8[:] {
+inline fn mapping_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid row count or output range"; }
     return "mapped field value outside target bounds";
 }
 
-fn map_fields(src: const i64[:], n: i64, scale: i64, offset: i64, min_out: i64, max_out: i64, dst: i64[:]) -> MapReport {
+inline fn map_fields(src: const i64[:], n: i64, scale: i64, offset: i64, min_out: i64, max_out: i64, dst: i64[:]) -> MapReport {
     if n <= 0 || n > src.len || n > dst.len || min_out > max_out {
         return MapReport { ok: false, rc: 1, mapped: 0, out_sum: 0 };
     }
